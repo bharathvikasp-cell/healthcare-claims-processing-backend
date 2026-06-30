@@ -1,0 +1,10 @@
+```mermaid
+erDiagram
+  USERS ||--o{ AUDIT_LOGS : performs
+  PROVIDERS ||--o{ CLAIMS : submits
+  MEMBERS ||--o{ CLAIMS : owns
+  CLAIMS ||--o{ CLAIM_LINES : contains
+  CLAIMS ||--o{ CLAIM_PAYMENTS : pays
+  CLAIMS ||--o{ APPEALS : appealed_by
+  CLAIMS ||--o{ CLAIM_EXCEPTIONS : routes_to
+```

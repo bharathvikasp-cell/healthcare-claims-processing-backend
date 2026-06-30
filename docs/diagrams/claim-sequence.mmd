@@ -1,0 +1,18 @@
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant A as FastAPI
+  participant S as ClaimService
+  participant R as Rules Engine
+  participant D as PostgreSQL
+  participant W as Celery Worker
+  C->>A: POST /api/v1/claims
+  A->>S: intake claim
+  S->>R: validate provider/member/auth rules
+  R-->>S: errors or clean claim
+  S->>D: persist claim + audit + exceptions
+  C->>A: POST /claims/{id}/process-job
+  A->>W: enqueue adjudication
+  W->>S: adjudicate claim
+  S->>D: update status, allowed amount, audit trail
+```

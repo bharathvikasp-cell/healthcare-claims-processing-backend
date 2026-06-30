@@ -1,0 +1,13 @@
+```mermaid
+flowchart LR
+  Client[Client / Swagger UI] --> API[FastAPI /api/v1]
+  API --> Auth[JWT Auth + RBAC]
+  API --> Claims[Claims Service]
+  Claims --> Rules[Validation + Prior Auth Rules]
+  Claims --> DB[(PostgreSQL)]
+  Claims --> Redis[(Redis Cache)]
+  Claims --> Queue[Celery Queue]
+  Queue --> Worker[Claims Processing Worker]
+  Worker --> DB
+  API --> Metrics[Prometheus /metrics]
+```
